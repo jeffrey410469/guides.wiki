@@ -32,6 +32,12 @@ sudo vim /etc/sudoers
 
 make apps have sudo power
 
+## switch to apps
+
+```
+sudo su apps
+```
+
 ### Install ruby
 
 ```
