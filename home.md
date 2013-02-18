@@ -8,6 +8,11 @@
 * [[設置編輯器|Setup TextEditor Environment]] (Sublime Text2)
 * [[設置終端機|Setup Termnial Environment]] (iTerm)
 
+
+### EC2
+
+* [[裝 EC2 機器| Setup Production Development on EC2]]
+
 ### Bootstrap
 
 * [[IconMoon Guide]]
