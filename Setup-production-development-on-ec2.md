@@ -1,3 +1,12 @@
+## EC2 Basic Setting
+
+public DNS : xxx.compute.amazonaws.com
+info : Ubuntu 12.04 LTS
+EBS : 300GB
+
+## Login
+
+`ssh -i ~/.ec2/xx-project.pem ubuntu@xxx.compute.amazonaws.com`
 
 ### 把 PasswordAuthentication 改成 yes
 
