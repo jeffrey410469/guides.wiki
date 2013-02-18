@@ -63,6 +63,10 @@ source /home/apps/.rvm/scripts/rvm
 
 ### Install node.js
 
+`sudo apt-get install nodejs`
+
+或者手動編譯
+
 <https://github.com/joyent/node/wiki/Installing-Node.js-via-package-manager>
 
 ```
