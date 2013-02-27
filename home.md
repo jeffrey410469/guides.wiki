@@ -9,6 +9,7 @@
 * [[設置編輯器|Setup TextEditor Environment]] (Sublime Text2)
 * [[設置終端機|Setup Termnial Environment]] (iTerm)
 
+### [[Chef & Vargrant]]
 
 ### EC2
 
