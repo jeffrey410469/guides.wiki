@@ -15,3 +15,4 @@
 ## Other Resource
 
 * http://marionettejs.com/
+* https://tutsplus.com/lesson/backbone-marionette/
