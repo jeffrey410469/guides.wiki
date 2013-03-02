@@ -16,4 +16,4 @@
 
 * http://marionettejs.com/
 * https://tutsplus.com/lesson/backbone-marionette/
-https://tutsplus.com/course/advanced-backbone-patterns-and-techniques/
+* https://tutsplus.com/course/advanced-backbone-patterns-and-techniques/
