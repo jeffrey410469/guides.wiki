@@ -9,6 +9,10 @@
 * [[設置編輯器|Setup TextEditor Environment]] (Sublime Text2)
 * [[設置終端機|Setup Termnial Environment]] (iTerm)
 
+## Git
+
+* [把 GitHub 上的 pull request 對應到 Git branch](https://gist.github.com/piscisaureus/3342247)
+
 ## Javascripts
 
 * [[Backbone]]
