@@ -35,6 +35,7 @@ sudo apt-get install build-essential zlib1g-dev libssl-dev libreadline5 libyaml-
 `sudo vim /etc/ssh/sshd_config setting`
 
 把 `PasswordAuthentication no` 改成 `PasswordAuthentication yes`
+( 不然沒辦法用 ssh apps@ 登入) 
 
 `sudo /etc/init.d/sshd restart`
 
@@ -45,4 +46,22 @@ sudo mv /home /backhome
 sudo mkfs.ext3 /dev/xvdc
 sudo mount -t ext3 /dev/xvdc /home
 sudo /backhome/ubuntu /home/ubuntu
+```
+
+ref: http://stackoverflow.com/questions/11535617/add-ebs-to-ubuntu-ec2-instance
+
+## 安裝 rvm 
+
+* 建立 apps 帳號
+* 加入 authorize keys
+* install rvm
+
+### Install Passeger
+
+`gem install passenger `
+
+```
+sudo apt-get install openssl openssl-dev
+sudo apt-get install libcurl4-openssl-dev
+rvmsudo passenger-install-nginx-module
 ```
