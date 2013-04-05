@@ -16,8 +16,9 @@
 
 #### Tab size
 
-```
 Sublime Text2 設定, Settings Default => 
+
+```
     // The number of spaces a tab is considered equal to
     "tab_size": 2,
 
