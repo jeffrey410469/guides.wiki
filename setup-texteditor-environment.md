@@ -16,10 +16,13 @@
 
 #### Tab size
 
-`Sublime Text 2 -> Preferences -> Settings - Default`
-
 ```
-> "tab_size": 2,
+Sublime Text2 設定, Settings Default => 
+    // The number of spaces a tab is considered equal to
+    "tab_size": 2,
+
+    // Set to true to insert spaces when tab is pressed
+    "translate_tabs_to_spaces": true,
 ```
 
 ## 必裝 Submlime Text2 套件
