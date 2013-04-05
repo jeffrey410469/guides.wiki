@@ -8,6 +8,28 @@ EBS : 300GB
 
 `ssh -i ~/.ec2/xx-project.pem ubuntu@xxx.compute.amazonaws.com`
 
+## 更新系統套件
+
+```
+sudo apt-get update
+sudo apt-get upgrade 
+```
+
+### 安裝 mysql
+
+```
+sudo apt-get install mysql-server
+sudo apt-get install libmysqlclient-dev
+
+
+sudo dpkg-reconfigure tzdata
+sudo apt-get install ntp
+sudo ntpdate ntp.ubuntu.com # Update time
+
+sudo apt-get install build-essential zlib1g-dev libssl-dev libreadline5 libyaml-dev
+
+```
+
 ### 把 PasswordAuthentication 改成 yes
 
 `sudo vim /etc/ssh/sshd_config setting`
