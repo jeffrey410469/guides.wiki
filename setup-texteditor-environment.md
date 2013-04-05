@@ -14,6 +14,14 @@
 
 `Cmd` + `Shift` + `p` -> `Install ...`
 
+#### Tab size
+
+`Sublime Text 2 -> Preferences -> Settings - Default`
+
+```
+> "tab_size": 2,
+```
+
 ## 必裝 Submlime Text2 套件
 
 ### 自動對 Ruby 縮排 
