@@ -65,3 +65,10 @@ sudo apt-get install openssl openssl-dev
 sudo apt-get install libcurl4-openssl-dev
 rvmsudo passenger-install-nginx-module
 ```
+
+## Other
+
+* rmagick problem : 
+http://rails.vandenabeele.com/blog/2011/11/26/installing-ruby-and-rails-with-rvm-on-ubuntu-11-dot-10/
+
+* nodejs : `sudo apt-get install nodejs`
