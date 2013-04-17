@@ -11,7 +11,7 @@
 ## 安裝 Homebrew
   
 ```
-   $ /usr/bin/ruby -e "$(/usr/bin/curl -fsSL https://raw.github.com/mxcl/homebrew/master/Library/Contributions/install_homebrew.rb)"
+   $ /usr/bin/ruby -e "$(curl -fsSL https://raw.github.com/mxcl/homebrew/go)"
    $ brew install git
    $ brew update
 ```
