@@ -96,6 +96,18 @@ make install
 * `sudo apt-get remove imagemagick`
 * `sudo apt-get install libmagickcore-dev libmagickwand-dev`
 
+* 下載 ImageMaigck
+* ./configure
+* make
+* sudo make install
+
+然後 vim .bash_profile 加入
+
+```
+ LD_LIBRARY_PATH=/usr/local/lib
+```
+
+
 
 ### Install rmagick
 
