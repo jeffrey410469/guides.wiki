@@ -51,7 +51,7 @@ Sublime Text2 設定, Settings Default =>
 
 `Ctrl` + `Shift` + `r` 自動對 HTML 縮排 
 
-## Solarized 布景
+## Solarized 佈景
 
 `Cmd` + `Shift` + `p` -> `Install ...`
 
