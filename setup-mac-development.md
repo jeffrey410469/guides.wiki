@@ -11,7 +11,7 @@
 ## 安裝 Homebrew
   
 ```
-   $ /usr/bin/ruby -e "$(curl -fsSL https://raw.github.com/mxcl/homebrew/go)"
+   $ ruby -e "$(curl -fsSL https://raw.github.com/mxcl/homebrew/go)"
    $ brew install git
    $ brew update
 ```
@@ -33,7 +33,7 @@ http://xquartz.macosforge.org/landing
 * 安裝 Imagemagick
 
 ```
-   $ brew install imagemagick
+brew install imagemagick
 ```
 
 *  安裝 MySQL
@@ -47,49 +47,33 @@ $ mysqladmin -u root password '123456'
 $ mkdir -p ~/Library/LaunchAgents
 $ find /usr/local/Cellar/mysql/ -name "homebrew.mxcl.mysql.plist" -exec cp {} ~/Library/LaunchAgents/ \;
 $ launchctl load -w ~/Library/LaunchAgents/homebrew.mxcl.mysql.plist
-
 ```
 
 若無法順利進行安裝，可換下載 [MySQL官網](http://dev.mysql.com/downloads/mysql/) 上的 Mac OS X ver. 10.6 (x86, 64-bit), DMG Archive 來安裝 MySQL。
   
 
-### 安裝 RVM 與 Ruby 1.9.3
+### 安裝 RVM 與 Ruby 2.0.0
 
 在建制 Rails 環境的時候，我們可能會有跑不同版本的 Ruby 或者不同的 getsemt 的需求。[Ruby Version Manager](https://rvm.beginrescueend.com/) 是一個能夠讓我們用很優雅的方式切換 Ruby 版本的工具。同時使用系統 Ruby，其實很容易弄髒環境和產生一些靈異現象的 bug。於是我們在建制環境時，通常第一時間就會裝起 RVM。
 
 #### 安裝 RVM
 
 ```
-$ bash -s stable < <(curl -s https://raw.github.com/wayneeseguin/rvm/master/binscripts/rvm-installer)
+$ \curl -L https://get.rvm.io | bash
 $ . ~/.profile
 $ source ~/.profile
 ```
     
-#### 安裝 Ruby 1.9.3
+#### 安裝 Ruby 2.0.0
 
 ```
-$ rvm install 1.9.3
-$ rvm 1.9.3 --default 
-
+$ rvm install 2.0.0
+$ rvm 2.0.0 --default 
 ```
 
 #### 注意
 
 使用 RVM 安裝 gem 和 passenger-install-apache2-module 不需要加上 sudo , 因為使用 sudo 會使用非 RVM 的 ruby 環境, 安裝目錄也不一樣.) 
-    
-
-### 安裝必要 Ruby gems
-
-```
-$ gem install rails
-$ gem install mysql2
-$ gem install capistrano
-$ gem install capistrano-ext
-$ gem install delayed_job
-$ gem install hoptoad_notifier
-$ gem install facebooker2
-$ gem install factory_girl
-```
 
 ## 設定 HTTP Server
 
@@ -144,15 +128,3 @@ $ curl get.pow.cx | sh
 
 通常我只拿來做 `powder restart` 和 `powder log` 而已。
 
-##### 注意事項
-
-若電腦預設非使用系統 Ruby 的開發者需注意此點。Pow 很可能會抓到系統 Ruby 及其  gemset 而無法啓動。我個人的解法是安裝 RVM 管控 Ruby，再在欲使用 Pow 之 project 目錄放置 .rvmrc 即可。
-
-.rvmrc 內容如下：
-
-`rvm 1.9.3`
-
-
-解決使用 Pow 後，無法掛上 PHP project 的問題
-
-請參考 [Legacy development with Pow](http://stuff-things.net/2011/05/16/legacy-development-with-pow/) 一文。原理是利用 rack-legacy 以及 rack-rewrite。
