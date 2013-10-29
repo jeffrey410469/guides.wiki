@@ -60,7 +60,7 @@ $ launchctl load -w ~/Library/LaunchAgents/homebrew.mxcl.mysql.plist
 #### 安裝 RVM
 
 ```
-$ bash -s stable < <(curl -s https://raw.github.com/wayneeseguin/rvm/master/binscripts/rvm-installer)
+$ \curl -L https://get.rvm.io | bash -s stable
 $ . ~/.profile
 $ source ~/.profile
 ```
