@@ -1,6 +1,6 @@
 ## Linode 主機安裝與 Capistrano
 
-### Ubuntu 12.04 + Ruby 1.9.3 with RVM deployment
+### Ubuntu 12.04 + Ruby 2.0.0 with RVM deployment
 
 
 ### Update and upgrade system
@@ -17,7 +17,7 @@
 
 `sudo dpkg-reconfigure tzdata`
 
-### Install Build Tools and Library for Ruby 1.9.3
+### Install Build Tools and Library for Ruby 2.0.0
 
 `sudo apt-get install build-essential zlib1g-dev libssl-dev libreadline5 libyaml-dev`
 
@@ -247,7 +247,7 @@ set :deploy_via, :remote_cache
 set :git_shallow_clone, 1
 
 set :use_sudo, false
-set :rvm_ruby_string, '1.9.3'
+set :rvm_ruby_string, '2.0.0'
 
 role :web, "my_project.cc"                          # Your HTTP server, Apache/etc
 role :app, "my_project.cc"                         # This may be the same as your `Web` server
