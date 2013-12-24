@@ -53,7 +53,7 @@ $ launchctl load -w ~/Library/LaunchAgents/homebrew.mxcl.mysql.plist
 若無法順利進行安裝，可換下載 [MySQL官網](http://dev.mysql.com/downloads/mysql/) 上的 Mac OS X ver. 10.6 (x86, 64-bit), DMG Archive 來安裝 MySQL。
   
 
-### 安裝 RVM 與 Ruby 1.9.3
+### 安裝 RVM 與 Ruby 2.0
 
 在建制 Rails 環境的時候，我們可能會有跑不同版本的 Ruby 或者不同的 getsemt 的需求。[Ruby Version Manager](https://rvm.beginrescueend.com/) 是一個能夠讓我們用很優雅的方式切換 Ruby 版本的工具。同時使用系統 Ruby，其實很容易弄髒環境和產生一些靈異現象的 bug。於是我們在建制環境時，通常第一時間就會裝起 RVM。
 
@@ -65,12 +65,15 @@ $ . ~/.profile
 $ source ~/.profile
 ```
     
-#### 安裝 Ruby 1.9.3
+#### 安裝 Ruby 2.0
 
 ```
-$ rvm install 1.9.3
-$ rvm 1.9.3 --default 
-
+$ brew install libyaml
+$ rvm pkg install openssl
+$ rvm install2.0.0\
+    --with-openssl-dir=$HOME/.rvm/usr \
+    --verify-downloads 1
+$ rvm use2.0.0
 ```
 
 #### 注意
@@ -81,7 +84,7 @@ $ rvm 1.9.3 --default
 ### 安裝必要 Ruby gems
 
 ```
-$ gem install rails
+$ gem install rails--version4.0.0
 $ gem install mysql2
 $ gem install capistrano
 $ gem install capistrano-ext
@@ -150,7 +153,7 @@ $ curl get.pow.cx | sh
 
 .rvmrc 內容如下：
 
-`rvm 1.9.3`
+`rvm 2.0.0`
 
 
 解決使用 Pow 後，無法掛上 PHP project 的問題
