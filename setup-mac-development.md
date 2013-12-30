@@ -4,14 +4,15 @@
 
 ## 系統套件
 
-1. 進行 Mac 系統更新
-2. 從 Apple Store 上取得 Xcode 4.4 安裝
-3. `Xcode -> Preferences -> Downloads tab then install the “Command Line Tools.” ` 裝完請重開機（保險起見）。
+1. 進行 Mac 系統更新到 10.9 Mavericks
+2. 從 Apple Store 下載 Xcode 5.0.4 
+3. <s>`Xcode -> Preferences -> Downloads tab then install the “Command Line Tools.” `。</s>
+最新版 Xcode 內建
 
 ## 安裝 Homebrew
   
 ```
-   $ /usr/bin/ruby -e "$(curl -fsSL https://raw.github.com/mxcl/homebrew/go)"
+   $ ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)"
    $ brew install git
    $ brew update
 ```
@@ -84,7 +85,7 @@ $ rvm use2.0.0
 ### 安裝必要 Ruby gems
 
 ```
-$ gem install rails--version4.0.0
+$ gem install rails--version4.0.2
 $ gem install mysql2
 $ gem install capistrano
 $ gem install capistrano-ext
@@ -92,6 +93,13 @@ $ gem install delayed_job
 $ gem install hoptoad_notifier
 $ gem install facebooker2
 $ gem install factory_girl
+```
+
+### 安裝 PostgreSQL (for 發佈免費網站空間 Heroku前置作業)
+
+```
+$ brew install postgresql
+$ gem install pg
 ```
 
 ## 設定 HTTP Server
