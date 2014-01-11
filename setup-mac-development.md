@@ -74,7 +74,7 @@ $ rvm pkg install openssl
 $ rvm install 2.0.0\
     --with-openssl-dir=$HOME/.rvm/usr \
     --verify-downloads 1
-$ rvm use2.0.0
+$ dvm use 2.0.0
 ```
 
 #### 注意
