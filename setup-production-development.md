@@ -41,7 +41,7 @@ sudo su apps
 ### Install ruby
 
 ```
-curl -L https://get.rvm.io | bash -s stable --ruby
+curl -L https://get.rvm.io | bash -s stable --ruby=2.0.0
 source /home/apps/.rvm/scripts/rvm
 ```
 
@@ -84,7 +84,16 @@ make install
 
 ### Install nginx
 
-`which passenger-install-nginx-module | xargs rvmsudo`
+複製底下的 output
+```
+which passenger-install-nginx-module
+```
+
+然後把 output 用 `rvmsudo` 執行
+
+```
+rvmsudo OUTPUT
+```
 
 ```
 # Choose "download, compile, and install Nginx for me"
