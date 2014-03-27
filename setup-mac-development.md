@@ -85,7 +85,7 @@ $ rvm use 2.0.0
 ### 安裝必要 Ruby gems
 
 ```
-$ gem install rails--version4.0.2
+$ gem install rails --version 4.0.2
 $ gem install mysql2
 $ gem install capistrano
 $ gem install capistrano-ext
