@@ -188,13 +188,14 @@ ssh -T git@github.com
 
 
 Paste the ssh public keys into the "/home/apps/.ssh/authorized_keys" file
-複製本機的id_rsa.pub貼在server的authorized_keys檔案內
+
+（複製本機的id_rsa.pub貼在server的authorized_keys檔案內）
 
 ### Set up Capistrano 
 
 <http://ruby-taiwan.org/wiki/deploy_to_production_practice>
 
-`vi /home/apps/my_project/shared/config/database.yml.production`
+`vi /home/apps/my_project/shared/config/database.yml`
 
 ```
 production:
@@ -356,8 +357,16 @@ end
 add 'rvm-capistrano' to Gemfile
 Paste following codes into the "/Gemfile" file, and bundle install
 
-``` ruby
+``` ruby Gemfile
   gem "rvm-capistrano"
+  ...
+
+group :development do
+  gem "capistrano", "2.15.4"
+  gem "capistrano-ext"
+  gem 'capistrano-unicorn', :require => false
+  gem "cape"
+end
 ```
 
 initial deployment
