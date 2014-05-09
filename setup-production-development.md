@@ -357,16 +357,16 @@ end
 add 'rvm-capistrano' to Gemfile
 Paste following codes into the "/Gemfile" file, and bundle install
 
-``` ruby Gemfile
+``` ruby
   gem "rvm-capistrano"
   ...
 
-group :development do
-  gem "capistrano", "2.15.4"
-  gem "capistrano-ext"
-  gem 'capistrano-unicorn', :require => false
-  gem "cape"
-end
+  group :development do
+    gem "capistrano", "2.15.4"
+    gem "capistrano-ext"
+    gem 'capistrano-unicorn', :require => false
+    gem "cape"
+  end
 ```
 
 initial deployment
