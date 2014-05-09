@@ -177,12 +177,18 @@ pbcopy < ~/.ssh/id_rsa.pub
 * Click "Add key"
 * Confirm the action by entering your GitHub password
 
+#### Authenticate Github
+```
+ssh -T git@github.com
+```
+
 ### Set up authorized keys for developers
 
 `vim /home/apps/.ssh/authorized_keys`
 
 
 Paste the ssh public keys into the "/home/apps/.ssh/authorized_keys" file
+複製本機的id_rsa.pub貼在server的authorized_keys檔案內
 
 ### Set up Capistrano 
 
