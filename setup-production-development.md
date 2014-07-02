@@ -193,7 +193,7 @@ Paste the ssh public keys into the "/home/apps/.ssh/authorized_keys" file
 
 ### Set up Capistrano 
 
-<http://ruby-taiwan.org/wiki/deploy_to_production_practice>
+<https://gist.github.com/xdite/d1cc3fe7159c336dca68>
 
 `vi /home/apps/my_project/shared/config/database.yml`
 
