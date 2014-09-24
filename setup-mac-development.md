@@ -133,6 +133,7 @@ $ curl get.pow.cx | sh
 因此若要讓 project 跑在 Pow 之下。以我的 wiki 為例 ：
 
 `cd ~/.pow/`
+
 `ln -s ~/projects/wiki`  
 
 打開瀏覽器，輸入 http://wiki.dev 就完成了。以往的 http://localhost:3000/ 實在太噁心了，別再用它了！
