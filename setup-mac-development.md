@@ -58,14 +58,14 @@ $ mysqladmin -u root password '123456'
 ### 安裝 RVM
 
 `$ \curl -L https://get.rvm.io | bash -s stable`
-
-安裝完以後記得重開 terminal
     
 ### 安裝 Ruby 
 
 `$ rvm install 2.2.0` <== 尾端可選擇自己需要的版本 EX: 1.9.3 , 2.1.2 ... etc
 
 `$ rvm use 2.2.0 --default` 使用 ruby 2.2.0 為預設版本 (可改自己需要的版本)
+
+安裝完以後記得重開 terminal
 
 ### 安裝 Rails 
 
@@ -139,4 +139,3 @@ $ curl get.pow.cx | sh
 `$ powder open` 即可打開瀏覽器瀏覽該專案的運作
 
 `$ powder restart` 即可重啟專案運作
-
