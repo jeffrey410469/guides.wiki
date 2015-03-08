@@ -18,35 +18,22 @@ Mac 系統更新到 10.10 Yosemite
 
 `xcode-select --p` => 出現 "/Library/Developer/CommandLineTools" 這種路徑就完成
 
-## 安裝 Homebrew
+## 安裝 Homebrew 
   
 ```
-   $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-   $ brew install git
-   $ brew update
+$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+$ brew update
 ```
 
-```
-brew tap homebrew/dupes
-brew install apple-gcc42
-```
+## 安裝 git
 
-## 安裝 XQuartz
+`$ brew install git`
 
-安裝 ImageMagick 需先有 X11 的 support，OSX 10.8 拿掉了...
+## 安裝 ImageMagick
 
-http://xquartz.macosforge.org/landing
+`$ brew install imagemagick`
 
-
-###  ImageMagick / MySQL
-
-* 安裝 Imagemagick
-
-```
-   $ brew install imagemagick
-```
-
-*  安裝 MySQL
+## 安裝 MySQL
 
 ```
 $ brew install mysql
@@ -54,16 +41,16 @@ $ unset TMPDIR
 $ mysql_install_db --verbose --user=`whoami` --basedir="$(brew --prefix mysql)" --datadir=/usr/local/var/mysql --tmpdir=/tmp
 $ mysql.server start
 $ mysqladmin -u root password '123456'
-$ mkdir -p ~/Library/LaunchAgents
-$ find /usr/local/Cellar/mysql/ -name "homebrew.mxcl.mysql.plist" -exec cp {} ~/Library/LaunchAgents/ \;
-$ launchctl load -w ~/Library/LaunchAgents/homebrew.mxcl.mysql.plist
-
 ```
 
-若無法順利進行安裝，可換下載 [MySQL官網](http://dev.mysql.com/downloads/mysql/) 上的 Mac OS X ver. 10.6 (x86, 64-bit), DMG Archive 來安裝 MySQL。
-  
+## 安裝 Redis
 
-### 安裝 RVM 與 Ruby 2.0
+`$ brew install redis`
+
+***
+
+
+## 安裝 RVM 與 Ruby
 
 在建制 Rails 環境的時候，我們可能會有跑不同版本的 Ruby 或者不同的 getsemt 的需求。[Ruby Version Manager](https://rvm.beginrescueend.com/) 是一個能夠讓我們用很優雅的方式切換 Ruby 版本的工具。同時使用系統 Ruby，其實很容易弄髒環境和產生一些靈異現象的 bug。於是我們在建制環境時，通常第一時間就會裝起 RVM。
 
