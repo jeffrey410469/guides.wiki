@@ -65,14 +65,15 @@ $ mysqladmin -u root password '123456'
 
 `$ rvm install 2.2.0` <== 尾端可選擇自己需要的版本 EX: 1.9.3 , 2.1.2 ... etc
 
-`$ rvm use 2.2.0` 使用 ruby 2.2.0 為預設版本 (可改自己需要的版本)
+`$ rvm use 2.2.0 --default` 使用 ruby 2.2.0 為預設版本 (可改自己需要的版本)
 
-### 安裝必要 Ruby gems
+### 安裝 Rails 
 
 ```
-$ gem install rails
+$ gem install rails –no-document
 ```
 
+後面的參數是不下載文件，可以省很多安裝時間
 
 ***
 
@@ -85,11 +86,9 @@ $ brew install postgresql
 $ gem install pg
 ```
 
-### 設定 HTTP Server
+***
 
-#### 使用 Pow
-
-##### 使用 Pow 作為 HTTP Server
+## 使用 Pow 作為 HTTP Server
 
 [Pow](http://pow.cx) 是 [37 Signals](http://37signals.com/) open-source 出來的一套 Rack Server。其標榜的就是 Zero Config。
 
@@ -97,7 +96,7 @@ Pow 的原理原理是攔截 routing，導到 Pow 上。所以新增 project 不
 
 相較起來，以往的 [Passenger](http://www.modrails.com/) 搭配 Mac 本機端的 apache 的 solution 就顯得太笨重了。
 
-#### Installation 
+### Installation 
 
 [Pow](http://pow.cx) 的安裝相當簡單。
 
@@ -107,7 +106,7 @@ $ curl get.pow.cx | sh
 
 即完成安裝。
 
-#### Setting 
+### Setting 
 
 [Pow](http://pow.cx) 預設的目錄是在 ~/.pow 下。
 
@@ -118,14 +117,10 @@ $ curl get.pow.cx | sh
 
 `ln -s ~/projects/wiki`  
 
-打開瀏覽器，輸入 http://wiki.dev 就完成了。以往的 http://localhost:3000/ 實在太噁心了，別再用它了！
-
-#### Note
-
-或者是直接在 project/wiki 下打 `powder link` 也可以。
+打開瀏覽器，輸入 http://wiki.dev 就完成了。
 
 
-#### 使用 Powder 管理 Pow
+### 使用 Powder 管理 Pow
 
 [Powder](https://github.com/Rodreegez/powder)  是後來衍生出來的一套管理工具。
 
@@ -133,20 +128,15 @@ $ curl get.pow.cx | sh
 
 安裝方法：
 
-
 `$ gem install powder`
 
-通常我只拿來做 `powder restart` 和 `powder log` 而已。
+使用方法：
 
-##### 注意事項
+直接在 Rails project 底下 
 
-若電腦預設非使用系統 Ruby 的開發者需注意此點。Pow 很可能會抓到系統 Ruby 及其  gemset 而無法啓動。我個人的解法是安裝 RVM 管控 Ruby，再在欲使用 Pow 之 project 目錄放置 .rvmrc 即可。
+`$ powder link` 即可完成連結
 
-.rvmrc 內容如下：
+`$ powder open` 即可打開瀏覽器瀏覽該專案的運作
 
-`rvm 2.0.0`
+`$ powder restart` 即可重啟專案運作
 
-
-解決使用 Pow 後，無法掛上 PHP project 的問題
-
-請參考 [Legacy development with Pow](http://stuff-things.net/2011/05/16/legacy-development-with-pow/) 一文。原理是利用 rack-legacy 以及 rack-rewrite。
