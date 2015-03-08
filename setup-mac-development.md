@@ -1,13 +1,22 @@
+(update: version 10.10 Yosemite in 2015-03-09)
+
 ## Rails on Mac 安裝最佳實務
 
 `強烈警告：請絕對不要跳著裝！如果疏漏步驟有可能導致無法復原需要重灌。`
 
 ## 系統套件
 
-1. 進行 Mac 系統更新到 10.9 Mavericks
-2. 從 Apple Store 下載 Xcode 5.0.4 
-3. <s>`Xcode -> Preferences -> Downloads tab then install the “Command Line Tools.” `。</s>
-最新版 Xcode 內建
+Mac 系統更新到 10.10 Yosemite
+
+## 安裝 Command line Tools
+
+[參考這篇](http://railsapps.github.io/xcode-command-line-tools.html)
+
+`gcc` => 按確定
+
+`xcode-select --install` 安裝
+
+`xcode-select --p` => 出現 "/Library/Developer/CommandLineTools" 這種路徑就完成
 
 ## 安裝 Homebrew
   
