@@ -218,147 +218,17 @@ Paste the ssh public keys into the "/home/apps/.ssh/authorized_keys" file
 （複製本機的id_rsa.pub貼在server的authorized_keys檔案內）
 
 
-### Set up Capistrano 
-
-<https://gist.github.com/xdite/d1cc3fe7159c336dca68>
-
+### 使用 Capistrano 3 部署
+先將 database.yml、secrets.yml 等檔案放到正確的位置
 `vi /home/apps/my_project/shared/config/database.yml`
 
-```
-production:
-  adapter: mysql2
-  encoding: utf8
-  reconnect: false
-  database: my_project
-  pool: 5
-  username: root
-  password: '1xsedqwdqd'
-```
-
-create "/my_project/Capfile"
-
-Paste following codes into the "/my_project/Capfile" file
-
-``` ruby
-load 'deploy/assets'
-Dir['vendor/gems/*/recipes/*.rb','vendor/plugins/*/recipes/*.rb'].each { |plugin| load(plugin) }
-load 'config/deploy' # remove this line to skip loading any of the default tasks
-```
-
-create "/config/deploy.rb"
-
-Paste following codes into the "/config/deploy.rb" file
-
-``` ruby
-# -*- encoding : utf-8 -*-
-require 'capistrano/ext/multistage'
-require 'bundler/capistrano' #Using bundler with Capistrano
-require 'cape'
-
-set :stages, %w(staging production)
-set :default_stage, "production"
-
-
-Cape do
-  mirror_rake_tasks :dev
-end
-```
-
-create /config/deploy/production.rb
-
-Paste following codes into the "/config/deploy/production.rb" file
-
-``` ruby
-# -*- encoding : utf-8 -*-
-require 'rvm-capistrano'
-default_environment["PATH"] = "/opt/ruby/bin:/usr/local/bin:/usr/bin:/bin"
-
-set :application, "my_project"
-set :repository,  "git@github.com:rocodev/my_project.git"
-set :deploy_to, "/home/apps/my_project"
-
-set :branch, "master"
-set :scm, :git
-
-set :user, "apps"
-set :group, "apps"
-
-set :deploy_to, "/home/apps/#{application}"
-set :runner, "apps"
-set :deploy_via, :remote_cache
-set :git_shallow_clone, 1
-
-set :use_sudo, false
-set :rvm_ruby_string, '2.0.0'
-
-role :web, "my_project.cc"                          # Your HTTP server, Apache/etc
-role :app, "my_project.cc"                         # This may be the same as your `Web` server
-role :db,  "my_project.cc"   , :primary => true # This is where Rails migrations will run
-
-set :deploy_env, "production"
-set :rails_env, "production"
-set :scm_verbose, true
-set :use_sudo, false
-
-
-namespace :deploy do
-
-  desc "Restart passenger process"
-  task :restart, :roles => [:web], :except => { :no_release => true } do
-    run "touch #{current_path}/tmp/restart.txt"
-  end
-end
-
-
-namespace :my_tasks do
-  task :symlink, :roles => [:web] do
-    run "mkdir -p #{deploy_to}/shared/log"
-    run "mkdir -p #{deploy_to}/shared/pids"
-    
-    symlink_hash = {
-      "#{shared_path}/config/database.yml"   => "#{release_path}/config/database.yml",
-    }
-
-    symlink_hash.each do |source, target|
-      run "ln -sf #{source} #{target}"
-    end
-  end
-
-end
-
-
-
-namespace :remote_rake do
-  desc "Run a task on remote servers, ex: cap staging rake:invoke task=cache:clear"
-  task :invoke do
-    run "cd #{deploy_to}/current; RAILS_ENV=#{rails_env} bundle exec rake #{ENV['task']}"
-  end
-end
-
-after "deploy:finalize_update", "my_tasks:symlink"
-```
-
-
-add 'rvm-capistrano' to Gemfile
+Gemfile
 Paste following codes into the "/Gemfile" file, and bundle install
 
 ``` ruby
-  gem "rvm-capistrano"
-  ...
-
-  group :development do
-    gem "capistrano", "2.15.4"
-    gem "capistrano-ext"
-    gem 'capistrano-unicorn', :require => false
-    gem "cape"
-  end
+gem 'capistrano-rvm'
+group :development do
+  gem 'capistrano-rails'
+  gem 'cape'
+end
 ```
-
-initial deployment
-`cap deploy:setup`
-
-deploy
-`cap deploy`
-
-remote db migrate
-`cap deploy:migrate`
