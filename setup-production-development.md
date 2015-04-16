@@ -1,6 +1,6 @@
-## Linode 主機安裝與 Capistrano
+## Ubuntu 主機安裝與 Capistrano
 
-### Ubuntu 12.04 + Ruby 2.0.0 with RVM deployment
+### Ubuntu 14.04(64bit, 1 GB ram) + Ruby 2.2.0 + Rails 4.2.0 with RVM deployment
 
 
 ### Update and upgrade system
@@ -17,7 +17,7 @@
 
 `sudo dpkg-reconfigure tzdata`
 
-### Install Build Tools and Library for Ruby 2.0.0
+### Install Build Tools and Library for Ruby 2.2.0
 
 `sudo apt-get install build-essential zlib1g-dev libssl-dev libreadline5 libyaml-dev`
 
@@ -28,8 +28,9 @@
 sudo adduser apps
 sudo passwd apps
 sudo vim /etc/sudoers
+在 root 下方加入一行 
+apps ALL=(ALL:ALL) ALL
 ```
-
 make apps have sudo power
 
 ## switch to apps
@@ -38,10 +39,14 @@ make apps have sudo power
 sudo su apps
 ```
 
-### Install ruby
+### Install ruby with rvm
 
 ```
-curl -L https://get.rvm.io | bash -s stable --ruby=2.0.0
+取得 rvm 的安全序號
+gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
+安裝 rvm 同時安裝 ruby 2.2
+curl -L https://get.rvm.io | bash -s stable --ruby=2.2.0
+啟動 rvm 
 source /home/apps/.rvm/scripts/rvm
 ```
 
@@ -83,6 +88,16 @@ make install
 `gem install passenger`
 
 ### Install nginx
+使用 =< 1 GB ram 的機器在 compile Nginx 時會遇到 Ram 不足的問題（memory swap）
+我們要把一塊硬碟拿來幫忙分攤 Ram
+請執行以下三項指令:
+
+```
+sudo dd if=/dev/zero of=/swap bs=1M count=1024
+sudo mkswap /swap
+sudo swapon /swap
+這樣 compile Nginx 時就不會出問題
+```
 
 複製底下的 output
 ```
@@ -99,33 +114,6 @@ rvmsudo OUTPUT
 # Choose "download, compile, and install Nginx for me"
 # Accept defaults for any other questions it asks you
 ```
-
-### Install imagemagick
-
-* `sudo apt-get remove imagemagick`
-* `sudo apt-get install libmagickcore-dev libmagickwand-dev`
-
-* 下載 ImageMaigck
-* ./configure
-* make
-* sudo make install
-
-然後 vim .bash_profile 加入
-
-```
- LD_LIBRARY_PATH=/usr/local/lib
-```
-
-
-
-### Install rmagick
-
-`gem install rmagick`
-
-### Install git
-
-`sudo apt-get install git`
-
 ### setup a script to control Nginx
 
 ```
@@ -151,6 +139,34 @@ server {
     }
 ```
 
+### Install imagemagick
+
+* `sudo apt-get remove imagemagick`
+* `sudo apt-get install libmagickcore-dev libmagickwand-dev`
+
+* 下載 ImageMaigck
+* ./configure
+* make
+* sudo make install
+
+然後 vim .bash_profile 加入
+
+```
+ LD_LIBRARY_PATH=/usr/local/lib
+```
+
+
+
+### Install mini-magick
+
+`gem install minimagick`
+
+### Install git
+
+`sudo apt-get install git`
+
+
+
 ### create folder for the project
 
 ```
@@ -158,8 +174,7 @@ sudo su apps
 cd ~
 mkdir ~/my_project
 ```
-### set up deploy key for apps 
-
+### set up deploy key for apps (請注意，不是你開發的電腦，而是在 production 主機上執行)
 ```
 ssh-keygen
 more ~/.ssh/id_rsa.pub
@@ -168,7 +183,7 @@ pbcopy < ~/.ssh/id_rsa.pub
 #### Add the SSH key to GitHub
 
 
-* browse https://github.com/rocodev/my_project
+* browse github project page
 * click "Admin"
 * click "Deploy keys"
 * click "Add deploy key"
@@ -182,7 +197,7 @@ pbcopy < ~/.ssh/id_rsa.pub
 ssh -T git@github.com
 ```
 
-### Set up authorized keys for developers
+### Set up authorized keys for developers(將自己開發機器的 key 加到 server 上)
 
 `vim /home/apps/.ssh/authorized_keys`
 
@@ -190,6 +205,7 @@ ssh -T git@github.com
 Paste the ssh public keys into the "/home/apps/.ssh/authorized_keys" file
 
 （複製本機的id_rsa.pub貼在server的authorized_keys檔案內）
+
 
 ### Set up Capistrano 
 
