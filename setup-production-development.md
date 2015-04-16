@@ -13,6 +13,17 @@
 * `sudo apt-get install mysql-server`
 * `sudo apt-get install libmysqlclient-dev`
 
+### 安裝 PostgreSQL
+```
+apt-get install postgresql postgresql-contrib libpq-dev
+新增 postgres 中的 user
+sudo -u postgres psql
+會進入 postgresql 的互動介面，接著我們要建立 user
+CREATE ROLE <username> SUPERUSER LOGIN
+password <username>
+輸入 password 
+```
+
 ### Changing the Time Zone
 
 `sudo dpkg-reconfigure tzdata`
