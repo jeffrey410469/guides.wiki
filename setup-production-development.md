@@ -105,6 +105,7 @@ make install
 
 ```
 sudo dd if=/dev/zero of=/swap bs=1M count=1024
+(如果 512mb 就請輸入 512)
 sudo mkswap /swap
 sudo swapon /swap
 這樣 compile Nginx 時就不會出問題
@@ -220,7 +221,7 @@ Paste the ssh public keys into the "/home/apps/.ssh/authorized_keys" file
 
 ### 使用 Capistrano 3 部署
 先將 database.yml、secrets.yml 等檔案放到正確的位置
-`vi /home/apps/my_project/shared/config/database.yml`
+`/home/apps/my_project/shared/config`
 
 Gemfile
 Paste following codes into the "/Gemfile" file, and bundle install
@@ -231,4 +232,83 @@ group :development do
   gem 'capistrano-rails'
   gem 'cape'
 end
+```
+
+Edit Capfile
+```
+# Load DSL and set up stages
+require 'capistrano/setup'
+
+# Include default deployment tasks
+require 'capistrano/deploy'
+
+require 'capistrano/rvm'
+# require 'capistrano/rbenv'
+# require 'capistrano/chruby'
+require 'capistrano/rails'
+# require 'capistrano/bundler'
+# require 'capistrano/rails/assets'
+# require 'capistrano/rails/migrations'
+
+# require 'capistrano/passenger'
+
+# Load custom tasks from `lib/capistrano/tasks' if you have any defined
+Dir.glob('lib/capistrano/tasks/*.rake').each { |r| import r }
+
+```
+
+Edit config/deploy.rb
+```
+lock '3.3.5'
+
+set :application, "myapp"
+
+set :scm, :git
+set :repo_url,  "git@github.com:myapp.git"
+
+
+# set :ssh_options, {
+#   forward_agent: true,
+#   port: 3456
+# }
+
+set :log_level, :info
+
+set :linked_files, %w{config/database.yml config/secrets.yml}
+set :linked_dirs, %w{bin log tmp vendor/bundle}
+
+SSHKit.config.command_map[:rake]  = "bundle exec rake" #8
+SSHKit.config.command_map[:rails] = "bundle exec rails"
+
+set :keep_releases, 20
+
+namespace :deploy do
+
+  desc "Restart application"
+  task :restart do
+    on roles(:app), in: :sequence, wait: 5 do
+      execute :touch, release_path.join("tmp/restart.txt")
+    end
+  end
+
+  after :finishing, "deploy:cleanup"
+
+end
+```
+
+Edit stages(我的專案中有 Staging / Production)
+Staging
+```
+role :app, %w{apps@myapp.com}
+role :web, %w{apps@myapp.com}
+role :db,  %w{apps@myapp.com}
+
+set :stage, :production
+
+set :deploy_to, "/home/apps/myapp_staging"
+
+server "myapp.com", user: "apps", roles: %w{web app db}
+server "myapp.com", user: "apps", roles: %w{web app}
+
+set :branch, ENV["REVISION"] || ENV["BRANCH_NAME"] || "master"
 ```
