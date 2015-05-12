@@ -227,12 +227,13 @@ Gemfile
 Paste following codes into the "/Gemfile" file, and bundle install
 
 ``` ruby
-gem 'capistrano-rvm'
 group :development do
+  gem 'capistrano'
+  gem 'capistrano-rvm'
   gem 'capistrano-rails'
-  gem 'cape'
 end
 ```
+run "/cap install"
 
 Edit Capfile
 ```
