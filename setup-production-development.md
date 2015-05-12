@@ -233,7 +233,7 @@ group :development do
   gem 'capistrano-rails'
 end
 ```
-run "/cap install"
+run `cap install`
 
 Edit Capfile
 ```
