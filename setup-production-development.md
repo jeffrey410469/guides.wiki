@@ -19,9 +19,8 @@ apt-get install postgresql postgresql-contrib libpq-dev
 新增 postgres 中的 user
 sudo -u postgres psql
 會進入 postgresql 的互動介面，接著我們要建立 user
-CREATE ROLE <username> SUPERUSER LOGIN
-password <username>
-輸入 password 
+CREATE USER <username> SUPERUSER PASSWORD 'password' LOGIN;
+(最後的分號不能少)
 ```
 
 ### Changing the Time Zone
