@@ -21,6 +21,10 @@ sudo -u postgres psql
 會進入 postgresql 的互動介面，接著我們要建立 user
 CREATE USER <username> SUPERUSER PASSWORD 'password' LOGIN;
 (最後的分號不能少)
+調整 postgresql 認證身份的方式，從 peer 改成 md5
+sudo vim /etc/postgresql/9.4/main/pg_hba.conf
+local   all   all  md5
+sudo service postgresql restart
 ```
 
 ### Changing the Time Zone
