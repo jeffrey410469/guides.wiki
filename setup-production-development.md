@@ -42,8 +42,9 @@ sudo service postgresql restart
 sudo adduser apps
 sudo passwd apps
 sudo vim /etc/sudoers
-在 root 下方加入一行 
+在 root 下方加入 
 apps ALL=(ALL:ALL) ALL
+apps ALL=(ALL) NOPASSWD: ALL
 ```
 make apps have sudo power
 
