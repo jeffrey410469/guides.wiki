@@ -32,26 +32,15 @@ ZSH_THEME="agnoster"
 
 由於 agnoster 需要[特殊字型](https://gist.github.com/3712874)。
 
-所以必須安裝 patched 過的三個字體：<https://gist.github.com/1595572>。(下載後雙擊安裝這三個字體。)
+所以必須安裝 patched 過的三個字體：<https://github.com/powerline/fonts>。
+(在目錄下執行 ./install.sh)
 
 ### 4. 安裝 SOLARIZED 布景
 
-[SOLARIZED](http://ethanschoonover.com/solarized) 布景是特殊調製的一個背景。按此 [下載](http://ethanschoonover.com/solarized/files/solarized.zip) 最新版本。
-
-解壓縮後裡面有很多布景。
-
 #### 替換掉 iTerm 布景
 
-* `Preference` -> `Profiles` -> `Colors` -> `Load Presets` -> `Import`，載入 `iterm2-colors-solarized` 目錄下的兩個 itermcolors
 * `Preference` -> `Profiles` -> `Colors` -> `Load Presets`，載入 `Solarized Dark`。
 
 #### 替換掉 iTerm 字型
 
-* `Preference` -> `Profiles` -> `Text` 換成 Menlo 14 字體
-
-#### 替換掉 agnoster 的 theme source code
-
-修改 /Users/xdite/.oh-my-zsh/themes/agnoster.zsh-theme 換成以下內容
-
-<https://gist.github.com/agnoster/3712874/raw/c3107c06c04fb42b0ca27b0a81b15854819969c6/agnoster.zsh-theme>
-
+* `Preference` -> `Profiles` -> `Text` 換成 Meslo LG M Regular for Powerline 字體
